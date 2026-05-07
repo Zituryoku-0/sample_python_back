@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     # データベース設定 (sqlx の DATABASE_URL に対応)
-    database_url: str = "postgresql+asyncpg://user:password@localhost:5432/mydb"
+    database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/mydatabase"
 
     model_config = SettingsConfigDict(
         env_file=".env",

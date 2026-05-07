@@ -1,4 +1,4 @@
-# main.py
+﻿# main.py
 # Rust の main.rs に対応するエントリーポイント
 # tracing_subscriber の初期化、CORS設定、ルーター組み立て、サーバー起動を行う
 
@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from src.config import settings
 from src.errors import AppError, app_error_handler
-from src.router import health_router, items_router
+from src.router import health_router, items_router, login_router
 
 # --- ロギング設定 (tracing_subscriber に対応) ---
 # Rust: tracing_subscriber::fmt::init()
@@ -50,6 +50,7 @@ def create_app() -> FastAPI:
     # --- ルーター登録 (axum の .merge() / .nest() に対応) ---
     # Rust: Router::new().merge(health_router()).nest("/api/v1", items_router())
     app.include_router(health_router)
+    app.include_router(login_router)
     app.include_router(items_router, prefix="/api/v1")
 
     logger.info("Application created. CORS origin: %s", settings.frontend_origin)

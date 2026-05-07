@@ -1,4 +1,4 @@
-# sample_python_back
+﻿# sample_python_back
 
 Rust (Axum + SQLx) バックエンドを FastAPI (Python) で再実装したサンプルプロジェクト。
 
@@ -70,6 +70,7 @@ uvicorn src.main:app --host 0.0.0.0 --port 3000 --reload
 | メソッド | パス                  | 説明             |
 |----------|----------------------|------------------|
 | GET      | /health              | ヘルスチェック   |
+| POST     | /login               | ログイン         |
 | GET      | /api/v1/items/       | 全アイテム取得   |
 | GET      | /api/v1/items/{id}   | 単一アイテム取得 |
 | POST     | /api/v1/items/       | アイテム作成     |
