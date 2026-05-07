@@ -39,6 +39,14 @@ src/
 pip install -r requirements.txt
 ```
 
+### （推奨）pyproject.toml で開発環境構築
+
+`pyproject.toml` を追加しているため、以下のように editable install + 開発用依存をまとめて入れられます。
+
+```bash
+pip install -e ".[dev]"
+```
+
 ### 2. 環境変数の設定
 
 ```bash
@@ -63,6 +71,12 @@ docker run -d \
 ```bash
 # プロジェクトルートから実行
 uvicorn src.main:app --host 0.0.0.0 --port 3000 --reload
+```
+
+## ビルド（配布用wheel/sdist作成）
+
+```bash
+python -m build
 ```
 
 ## API エンドポイント

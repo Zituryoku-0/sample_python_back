@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sample-python-back"
+version = "0.1.0"
+description = "Rust (Axum + SQLx) backend reimplemented in FastAPI (Python)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.115.0",
+  "uvicorn[standard]==0.30.6",
+  "sqlalchemy[asyncio]==2.0.35",
+  "asyncpg==0.29.0",
+  "pydantic==2.9.2",
+  "pydantic-settings==2.5.2",
+  "python-dotenv==1.0.1",
+  "argon2-cffi==23.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.3",
+  "httpx==0.27.2",
+  "build==1.2.2.post1",
+]
+
+[tool.setuptools]
+packages = {find = {include = ["src", "src.*"]}}
