@@ -1,1 +1,1 @@
-﻿"""Pydantic/ORM models package."""
+"""Pydantic/ORM models package."""

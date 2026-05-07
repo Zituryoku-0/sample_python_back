@@ -1,4 +1,4 @@
-﻿# router.py
+# router.py
 # Rust の axum::Router に対応するルーティング定義
 # 各ハンドラーをパスとHTTPメソッドに紐付ける
 

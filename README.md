@@ -33,18 +33,18 @@ src/
 
 ## セットアップ
 
-### 1. 依存パッケージのインストール
+### 1. 依存パッケージのインストール（pyproject.toml ベース）
 
-```bash
-pip install -r requirements.txt
-```
-
-### （推奨）pyproject.toml で開発環境構築
-
-`pyproject.toml` を追加しているため、以下のように editable install + 開発用依存をまとめて入れられます。
+開発用途では、editable install + 開発用依存をまとめてインストールします。
 
 ```bash
 pip install -e ".[dev]"
+```
+
+実行用途のみの場合は、通常インストールを使用します。
+
+```bash
+pip install .
 ```
 
 ### 2. 環境変数の設定
@@ -54,14 +54,16 @@ cp .env.example .env
 # .env を編集してDBの接続情報などを設定
 ```
 
+`DATABASE_URL` は必須です。未設定の場合、アプリ起動時に設定エラーで停止します。
+
 ### 3. PostgreSQL の起動（Dockerを使う場合）
 
 ```bash
 docker run -d \
   --name postgres \
-  -e POSTGRES_USER=user \
-  -e POSTGRES_PASSWORD=password \
-  -e POSTGRES_DB=mydb \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_DB=mydatabase \
   -p 5432:5432 \
   postgres:16
 ```

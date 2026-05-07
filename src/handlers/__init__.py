@@ -1,1 +1,1 @@
-﻿"""Request handlers package."""
+"""Request handlers package."""

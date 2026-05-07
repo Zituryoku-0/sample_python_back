@@ -1,4 +1,4 @@
-﻿# main.py
+# main.py
 # Rust の main.rs に対応するエントリーポイント
 # tracing_subscriber の初期化、CORS設定、ルーター組み立て、サーバー起動を行う
 
