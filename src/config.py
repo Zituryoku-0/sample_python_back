@@ -1,4 +1,4 @@
-# config.py
+﻿# config.py
 # Rust の dotenvy + 環境変数読み込みに対応
 # Pydantic Settings で .env を型安全に読み込む
 
@@ -12,7 +12,9 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     # データベース設定 (sqlx の DATABASE_URL に対応)
-    database_url: str = "postgresql+asyncpg://user:password@localhost:5432/mydb"
+    # 固定の認証情報をデフォルトに持たせず、環境変数で必須指定にする。
+    # DATABASE_URL 未設定時は Settings 初期化時に ValidationError となる。
+    database_url: str
 
     model_config = SettingsConfigDict(
         env_file=".env",

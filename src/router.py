@@ -5,6 +5,7 @@
 from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
+from src.handlers.login_handler import login
 from src.handlers.item_handler import (
     create_item,
     delete_item,
@@ -16,6 +17,7 @@ from src.models.item import ItemResponse
 
 # --- ヘルスチェックルーター ---
 health_router = APIRouter(tags=["health"])
+login_router = APIRouter(tags=["auth"])
 
 
 @health_router.get("/health")
@@ -25,6 +27,14 @@ async def health_check() -> JSONResponse:
     Rust: .route("/health", get(health_check))
     """
     return JSONResponse(content={"status": "ok"})
+
+
+login_router.add_api_route(
+    "/login",
+    login,
+    methods=["POST"],
+    summary="ログイン",
+)
 
 
 # --- Items ルーター ---
